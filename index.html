@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/addons/p5.sound.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    /* 設定 iframe 充滿全螢幕並置底 */
+    #bg-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      z-index: 1;
+    }
+    /* 設定 p5 畫布浮在上面，且允許點擊穿透到 iframe */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      pointer-events: none; /* 讓滑鼠點擊穿透畫布 */
+    }
+    /* 獨立的音效按鈕，因為畫布點擊穿透了，必須用獨立元件 */
+    #audio-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 8px 15px;
+      cursor: pointer;
+      background: #FF5252;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="bg-iframe" src="https://www.et.tku.edu.tw"></iframe>
+  <button id="audio-btn" onclick="toggleAudio()">音效: OFF</button>
+  <script src="sketch.js"></script>
+</body>
+</html>
